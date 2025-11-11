@@ -1,0 +1,6 @@
+
+
+@FunctionalInterface
+interface inter1 {
+	
+}

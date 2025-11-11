@@ -1,0 +1,13 @@
+FileWriter fw = new FileWriter("C:\\Users\\Pc\\Desktop\\IO\\amarjeet1.txt");
+and 
+BufferedWriter boyFriend = new BufferedWriter(new FileWriter("C:\\Users\\Pc\\Desktop\\IO\\amarjeet3.txt"));
+
+Yes, FileWriter can create a file if it does not already exist. Here's how it behaves:
+
+File Does Not Exist:
+
+If the specified file path points to a non-existent file, FileWriter will create a new file at that location.
+File Already Exists:
+
+If the file already exists, FileWriter will overwrite its contents by default.
+To append data instead of overwriting, use the FileWriter constructor with the append flag:

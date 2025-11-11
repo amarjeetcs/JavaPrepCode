@@ -1,0 +1,36 @@
+o create a function that performs a SELECT * FROM employees query in a database, you would typically use a stored function or procedure depending on the SQL database you're using. Since you want a function, I will provide an example using SQL in a general manner (you may need to adjust the syntax based on your database engine, such as MySQL, PostgreSQL, or SQL Server).
+
+Here's an example of creating a function in MySQL:
+
+
+DELIMITER $$
+
+CREATE FUNCTION get_all_employees()
+RETURNS TABLE
+BEGIN
+    RETURN (SELECT * FROM employees);
+END$$
+
+DELIMITER ;
+Explanation:
+DELIMITER $$ is used to define the delimiter for the function body.
+CREATE FUNCTION get_all_employees() defines the function get_all_employees, which returns a table.
+The RETURN statement contains the SELECT * FROM employees query.
+Finally, DELIMITER ; resets the delimiter.
+However, MySQL doesn't support returning result sets directly from functions. If you're using MySQL and need to get data like this, you would need to use a stored procedure instead of a function.
+
+Here’s an example of a stored procedure:
+
+
+DELIMITER $$
+
+CREATE PROCEDURE get_all_employees()
+BEGIN
+    SELECT * FROM employees;
+END$$
+
+DELIMITER ;
+You can then call the procedure with:
+
+CALL get_all_employees();
+If you're using PostgreSQL, the syntax for functions that return a result set would be different and use SETOF to return rows.

@@ -1,0 +1,22 @@
+public class Father {
+	void run()
+	{
+		System.out.println("i am running");
+	}
+
+}
+
+class F2{
+	void run()
+	{
+		System.out.println("i am running");
+	}
+}
+
+class Child extends Father{
+	public static void main(String[] args) {
+		Child c=new Child();
+		c.run();
+	}
+	
+}

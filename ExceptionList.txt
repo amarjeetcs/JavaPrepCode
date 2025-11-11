@@ -1,0 +1,135 @@
+Compile-Time Exceptions (Checked Exceptions)
+Checked exceptions are checked at compile time. They must be either caught or declared in the method signature using the throws keyword.
+
+Common Checked Exceptions
+Exception Name	Cause	How to Resolve
+IOException	Issues with input/output operations, like file not found.	Use a try-catch block to handle file operations.
+SQLException	Database access errors, such as connectivity issues.	Ensure proper database connectivity and handle errors.
+ClassNotFoundException	Class not found during runtime, usually due to missing JAR files.	Verify classpath and dependencies.
+FileNotFoundException	Attempting to access a file that does not exist.	Check the file path and ensure the file exists.
+ParseException	Error parsing a string into a date or number format.	Validate input format before parsing.
+RemoteException	Issues in remote method invocation (RMI).	Check network connectivity and the remote service status.
+InterruptedException	Thread interrupted while waiting or sleeping.	Handle interruptions appropriately and retry if necessary.
+NoSuchMethodException	The method with the specified name was not found.	Check the method signature and availability.
+Runtime Exceptions (Unchecked Exceptions)
+Unchecked exceptions do not need to be declared or handled. They often indicate programming errors.
+
+Common Runtime Exceptions
+Exception Name	Cause	How to Resolve
+NullPointerException	Attempting to use an object reference that is null.	Check for null before accessing object methods or fields.
+ArrayIndexOutOfBoundsException	Accessing an array with an invalid index.	Ensure the index is within valid bounds.
+ClassCastException	Invalid casting of an object to a different class.	Verify the object's actual type before casting.
+ArithmeticException	Arithmetic errors, such as division by zero.	Check for zero before performing division.
+IllegalArgumentException	Invalid method argument passed to a method.	Validate method arguments before use.
+NumberFormatException	Attempting to convert a string to a number with an invalid format.	Ensure the string is properly formatted before conversion.
+IndexOutOfBoundsException	Accessing an invalid index in a list or other collection.	Validate the index before accessing the collection.
+UnsupportedOperationException	An operation is not supported for a certain object.	Check the operation's compatibility with the object's type.
+ConcurrentModificationException	Modifying a collection while iterating over it.	Use Iterator for safe modifications during iteration.
+
+
+
+
+1. Compile-Time Exceptions (Checked Exceptions)
+1.1. IOException
+This will throw an IOException when trying to read from a non-existent file.
+
+
+import java.io.FileReader;
+import java.io.IOException;
+
+public class IOExceptionExample {
+    public static void main(String[] args) {
+        FileReader reader = new FileReader("non_existent_file.txt"); // Throws IOException
+    }
+}
+1.2. SQLException
+This will throw a SQLException when trying to connect to a non-existent database.
+
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class SQLExceptionExample {
+    public static void main(String[] args) {
+        Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/invalid_db", "user", "password"); // Throws SQLException
+    }
+}
+1.3. ClassNotFoundException
+This will throw a ClassNotFoundException when trying to load a class that does not exist.
+
+
+public class ClassNotFoundExceptionExample {
+    public static void main(String[] args) {
+        Class.forName("com.nonexistent.Class"); // Throws ClassNotFoundException
+    }
+}
+1.4. FileNotFoundException
+This will throw a FileNotFoundException when trying to open a non-existent file.
+
+
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
+public class FileNotFoundExceptionExample {
+    public static void main(String[] args) {
+        FileInputStream fileInputStream = new FileInputStream("missing_file.txt"); // Throws FileNotFoundException
+    }
+}
+2. Runtime Exceptions (Unchecked Exceptions)
+2.1. NullPointerException
+This will throw a NullPointerException when trying to access a method or property of a null object.
+
+
+public class NullPointerExceptionExample {
+    public static void main(String[] args) {
+        String str = null;
+        System.out.println(str.length()); // Throws NullPointerException
+    }
+}
+2.2. ArrayIndexOutOfBoundsException
+This will throw an ArrayIndexOutOfBoundsException when accessing an invalid index of an array.
+
+
+public class ArrayIndexOutOfBoundsExceptionExample {
+    public static void main(String[] args) {
+        int[] array = {1, 2, 3};
+        System.out.println(array[5]); // Throws ArrayIndexOutOfBoundsException
+    }
+}
+2.3. ClassCastException
+This will throw a ClassCastException when trying to cast an object to a class of which it is not an instance.
+
+
+public class ClassCastExceptionExample {
+    public static void main(String[] args) {
+        Object obj = new String("Hello");
+        Integer num = (Integer) obj; // Throws ClassCastException
+    }
+}
+2.4. ArithmeticException
+This will throw an ArithmeticException when attempting to divide by zero.
+
+
+public class ArithmeticExceptionExample {
+    public static void main(String[] args) {
+        int result = 10 / 0; // Throws ArithmeticException
+    }
+}
+2.5. IllegalArgumentException
+This will throw an IllegalArgumentException when passing an illegal argument to a method.
+
+
+public class IllegalArgumentExceptionExample {
+    public static void main(String[] args) {
+        Thread.sleep(-1000); // Throws IllegalArgumentException
+    }
+}
+2.6. NumberFormatException
+This will throw a NumberFormatException when trying to convert a string that is not a valid number.
+
+public class NumberFormatExceptionExample {
+    public static void main(String[] args) {
+        int num = Integer.parseInt("XYZ"); // Throws NumberFormatException
+    }
+}
